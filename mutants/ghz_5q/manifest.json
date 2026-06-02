@@ -1,0 +1,173 @@
+{
+  "original_circuit": "ghz_5q",
+  "total_mutants": 8,
+  "strategies_applied": [
+    "gate_duplication",
+    "gate_insert",
+    "gate_removal",
+    "gate_replacement",
+    "measurement_gate_delete",
+    "measurement_gate_insert",
+    "parameter_change",
+    "qubit_index_error",
+    "syntax_regression"
+  ],
+  "timestamp": "2026-03-10T20:51:16.801020",
+  "mutants": [
+    {
+      "id": "overuse_misuse_gate_duplication_0",
+      "filename": "ghz_5q_overuse_misuse_gate_duplication_0.qasm",
+      "category": "overuse_misuse",
+      "strategy": "gate_duplication",
+      "description": "Inserted pair of duplicate gates: cx q[2], q[1] (total: 3 instances)",
+      "location": {
+        "line_number": 8,
+        "original_text": "cx q[2], q[1];",
+        "start_pos": 0,
+        "end_pos": 14,
+        "context": "cx q[4], q[3];\ncx q[3], q[2];\ncx q[2], q[1];\ncx q[1], q[0];\nbarrier q[0], q[1], q[2], q[3], q[4];"
+      },
+      "metadata": {
+        "original_gate": "cx q[2], q[1]",
+        "gate_name": "cx",
+        "duplication_count": 3
+      }
+    },
+    {
+      "id": "semantic_deviation_gate_insert_0",
+      "filename": "ghz_5q_semantic_deviation_gate_insert_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "gate_insert",
+      "description": "Inserted iswap after cx (category: two_qubit)",
+      "location": {
+        "line_number": 8,
+        "original_text": "cx q[2], q[1];",
+        "start_pos": 0,
+        "end_pos": 14,
+        "context": "cx q[4], q[3];\ncx q[3], q[2];\ncx q[2], q[1];\ncx q[1], q[0];\nbarrier q[0], q[1], q[2], q[3], q[4];"
+      },
+      "metadata": {
+        "original_gate": "cx",
+        "inserted_gate": "iswap",
+        "gate_category": "two_qubit"
+      }
+    },
+    {
+      "id": "semantic_deviation_gate_removal_0",
+      "filename": "ghz_5q_semantic_deviation_gate_removal_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "gate_removal",
+      "description": "Removed gate: cx q[2], q[1];",
+      "location": {
+        "line_number": 8,
+        "original_text": "cx q[2], q[1];",
+        "start_pos": 0,
+        "end_pos": 14,
+        "context": "cx q[4], q[3];\ncx q[3], q[2];\ncx q[2], q[1];\ncx q[1], q[0];\nbarrier q[0], q[1], q[2], q[3], q[4];"
+      },
+      "metadata": {
+        "removed_line": "cx q[2], q[1];"
+      }
+    },
+    {
+      "id": "semantic_deviation_gate_replacement_0",
+      "filename": "ghz_5q_semantic_deviation_gate_replacement_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "gate_replacement",
+      "description": "Replaced cx with cz",
+      "location": {
+        "line_number": 6,
+        "original_text": "cx q[4], q[3];",
+        "start_pos": 0,
+        "end_pos": 14,
+        "context": "qubit[5] q;\nh q[4];\ncx q[4], q[3];\ncx q[3], q[2];\ncx q[2], q[1];"
+      },
+      "metadata": {
+        "original_gate": "cx",
+        "replacement_gate": "cz",
+        "gate_category": "two_qubit"
+      }
+    },
+    {
+      "id": "semantic_deviation_measurement_gate_delete_0",
+      "filename": "ghz_5q_semantic_deviation_measurement_gate_delete_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "measurement_gate_delete",
+      "description": "Removed measurement: meas[1] = measure q[1];",
+      "location": {
+        "line_number": 12,
+        "original_text": "meas[1] = measure q[1];",
+        "start_pos": 0,
+        "end_pos": 23,
+        "context": "barrier q[0], q[1], q[2], q[3], q[4];\nmeas[0] = measure q[0];\nmeas[1] = measure q[1];\nmeas[2] = measure q[2];\nmeas[3] = measure q[3];"
+      },
+      "metadata": {
+        "removed_line": "meas[1] = measure q[1];"
+      }
+    },
+    {
+      "id": "semantic_deviation_measurement_gate_insert_0",
+      "filename": "ghz_5q_semantic_deviation_measurement_gate_insert_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "measurement_gate_insert",
+      "description": "Inserted measurement 'meas[0] = measure q[0];' after line 7",
+      "location": {
+        "line_number": 7,
+        "original_text": "cx q[3], q[2];",
+        "start_pos": 0,
+        "end_pos": 14,
+        "context": "h q[4];\ncx q[4], q[3];\ncx q[3], q[2];\ncx q[2], q[1];\ncx q[1], q[0];"
+      },
+      "metadata": {
+        "inserted_measurement": "meas[0] = measure q[0];",
+        "insertion_after_line": 7
+      }
+    },
+    {
+      "id": "structural_error_qubit_index_error_0",
+      "filename": "ghz_5q_structural_error_qubit_index_error_0.qasm",
+      "category": "structural_error",
+      "strategy": "qubit_index_error",
+      "description": "Changed cx q[3], q[2] to cx q[3], q[3]",
+      "location": {
+        "line_number": 7,
+        "original_text": "cx q[3], q[2];",
+        "start_pos": 0,
+        "end_pos": 14,
+        "context": "h q[4];\ncx q[4], q[3];\ncx q[3], q[2];\ncx q[2], q[1];\ncx q[1], q[0];"
+      },
+      "metadata": {
+        "original_gate": "cx q[3], q[2];",
+        "gate_type": "cx",
+        "register": "q",
+        "original_qubits": [
+          "3",
+          "2"
+        ],
+        "mutated_qubits": [
+          "3",
+          "3"
+        ]
+      }
+    },
+    {
+      "id": "deprecated_gates_syntax_regression_0",
+      "filename": "ghz_5q_deprecated_gates_syntax_regression_0.qasm",
+      "category": "deprecated_gates",
+      "strategy": "syntax_regression",
+      "description": "Replaced QASM 3 include with QASM 2 include (qelib1.inc)",
+      "location": {
+        "line_number": 2,
+        "original_text": "include \"stdgates.inc\";",
+        "start_pos": 0,
+        "end_pos": 23,
+        "context": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nbit[5] meas;\nqubit[5] q;"
+      },
+      "metadata": {
+        "mutation_type": "include_replacement",
+        "original": "include \"stdgates.inc\";",
+        "replacement": "include \"qelib1.inc\";"
+      }
+    }
+  ]
+}

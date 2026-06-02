@@ -1,0 +1,29 @@
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[dependency-groups]
+dev = [
+    "jupyter>=1.1.1",
+    "matplotlib>=3.9.0",
+    "ruff>=0.15.1",
+    "pytest>=8.0.0",
+    "pytest-cov>=6.0.0",
+    "mqt-bench>=2.1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["packages/qbuglm/tests", "packages/agent/tests"]
+python_files = "test_*.py"
+python_functions = "test_*"

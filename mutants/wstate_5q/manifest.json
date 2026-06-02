@@ -1,0 +1,192 @@
+{
+  "original_circuit": "wstate_5q",
+  "total_mutants": 9,
+  "strategies_applied": [
+    "gate_duplication",
+    "gate_insert",
+    "gate_removal",
+    "gate_replacement",
+    "measurement_gate_delete",
+    "measurement_gate_insert",
+    "parameter_change",
+    "qubit_index_error",
+    "syntax_regression"
+  ],
+  "timestamp": "2026-03-10T20:51:43.023029",
+  "mutants": [
+    {
+      "id": "overuse_misuse_gate_duplication_0",
+      "filename": "wstate_5q_overuse_misuse_gate_duplication_0.qasm",
+      "category": "overuse_misuse",
+      "strategy": "gate_duplication",
+      "description": "Inserted pair of duplicate gates: cx q[1], q[2] (total: 3 instances)",
+      "location": {
+        "line_number": 20,
+        "original_text": "cx q[1], q[2];",
+        "start_pos": 0,
+        "end_pos": 14,
+        "context": "cx q[3], q[4];\ncx q[2], q[3];\ncx q[1], q[2];\ncx q[0], q[1];\nbarrier q[0], q[1], q[2], q[3], q[4];"
+      },
+      "metadata": {
+        "original_gate": "cx q[1], q[2]",
+        "gate_name": "cx",
+        "duplication_count": 3
+      }
+    },
+    {
+      "id": "semantic_deviation_gate_insert_0",
+      "filename": "wstate_5q_semantic_deviation_gate_insert_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "gate_insert",
+      "description": "Inserted cnot after cx (category: two_qubit)",
+      "location": {
+        "line_number": 20,
+        "original_text": "cx q[1], q[2];",
+        "start_pos": 0,
+        "end_pos": 14,
+        "context": "cx q[3], q[4];\ncx q[2], q[3];\ncx q[1], q[2];\ncx q[0], q[1];\nbarrier q[0], q[1], q[2], q[3], q[4];"
+      },
+      "metadata": {
+        "original_gate": "cx",
+        "inserted_gate": "cnot",
+        "gate_category": "two_qubit"
+      }
+    },
+    {
+      "id": "semantic_deviation_gate_removal_0",
+      "filename": "wstate_5q_semantic_deviation_gate_removal_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "gate_removal",
+      "description": "Removed gate: ry(-pi/4) q[0];",
+      "location": {
+        "line_number": 15,
+        "original_text": "ry(-pi/4) q[0];",
+        "start_pos": 0,
+        "end_pos": 15,
+        "context": "cz q[2], q[1];\nry(0.9553166181245093) q[1];\nry(-pi/4) q[0];\ncz q[1], q[0];\nry(pi/4) q[0];"
+      },
+      "metadata": {
+        "removed_line": "ry(-pi/4) q[0];"
+      }
+    },
+    {
+      "id": "semantic_deviation_gate_replacement_0",
+      "filename": "wstate_5q_semantic_deviation_gate_replacement_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "gate_replacement",
+      "description": "Replaced cz with swap",
+      "location": {
+        "line_number": 16,
+        "original_text": "cz q[1], q[0];",
+        "start_pos": 0,
+        "end_pos": 14,
+        "context": "ry(0.9553166181245093) q[1];\nry(-pi/4) q[0];\ncz q[1], q[0];\nry(pi/4) q[0];\ncx q[3], q[4];"
+      },
+      "metadata": {
+        "original_gate": "cz",
+        "replacement_gate": "swap",
+        "gate_category": "two_qubit"
+      }
+    },
+    {
+      "id": "semantic_deviation_measurement_gate_delete_0",
+      "filename": "wstate_5q_semantic_deviation_measurement_gate_delete_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "measurement_gate_delete",
+      "description": "Removed measurement: meas[2] = measure q[2];",
+      "location": {
+        "line_number": 25,
+        "original_text": "meas[2] = measure q[2];",
+        "start_pos": 0,
+        "end_pos": 23,
+        "context": "meas[0] = measure q[0];\nmeas[1] = measure q[1];\nmeas[2] = measure q[2];\nmeas[3] = measure q[3];\nmeas[4] = measure q[4];"
+      },
+      "metadata": {
+        "removed_line": "meas[2] = measure q[2];"
+      }
+    },
+    {
+      "id": "semantic_deviation_measurement_gate_insert_0",
+      "filename": "wstate_5q_semantic_deviation_measurement_gate_insert_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "measurement_gate_insert",
+      "description": "Inserted measurement 'meas[0] = measure q[0];' after line 10",
+      "location": {
+        "line_number": 10,
+        "original_text": "cz q[3], q[2];",
+        "start_pos": 0,
+        "end_pos": 14,
+        "context": "ry(1.1071487177940904) q[3];\nry(-pi/3) q[2];\ncz q[3], q[2];\nry(pi/3) q[2];\nry(-0.9553166181245093) q[1];"
+      },
+      "metadata": {
+        "inserted_measurement": "meas[0] = measure q[0];",
+        "insertion_after_line": 10
+      }
+    },
+    {
+      "id": "semantic_deviation_parameter_change_0",
+      "filename": "wstate_5q_semantic_deviation_parameter_change_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "parameter_change",
+      "description": "Changed ry(0.9553166181245093) to ry(-0.9553166181245093)",
+      "location": {
+        "line_number": 14,
+        "original_text": "ry(0.9553166181245093) q[1];",
+        "start_pos": 0,
+        "end_pos": 28,
+        "context": "ry(-0.9553166181245093) q[1];\ncz q[2], q[1];\nry(0.9553166181245093) q[1];\nry(-pi/4) q[0];\ncz q[1], q[0];"
+      },
+      "metadata": {
+        "gate": "ry",
+        "original_parameter": "0.9553166181245093",
+        "mutated_parameter": "-0.9553166181245093"
+      }
+    },
+    {
+      "id": "structural_error_qubit_index_error_0",
+      "filename": "wstate_5q_structural_error_qubit_index_error_0.qasm",
+      "category": "structural_error",
+      "strategy": "qubit_index_error",
+      "description": "Changed cx q[3], q[4] to cx q[3], q[3]",
+      "location": {
+        "line_number": 18,
+        "original_text": "cx q[3], q[4];",
+        "start_pos": 0,
+        "end_pos": 14,
+        "context": "cz q[1], q[0];\nry(pi/4) q[0];\ncx q[3], q[4];\ncx q[2], q[3];\ncx q[1], q[2];"
+      },
+      "metadata": {
+        "original_gate": "cx q[3], q[4];",
+        "gate_type": "cx",
+        "register": "q",
+        "original_qubits": [
+          "3",
+          "4"
+        ],
+        "mutated_qubits": [
+          "3",
+          "3"
+        ]
+      }
+    },
+    {
+      "id": "deprecated_gates_syntax_regression_0",
+      "filename": "wstate_5q_deprecated_gates_syntax_regression_0.qasm",
+      "category": "deprecated_gates",
+      "strategy": "syntax_regression",
+      "description": "Replaced QASM 3 qubit declaration with QASM 2 qreg syntax",
+      "location": {
+        "line_number": 4,
+        "original_text": "qubit[5] q;",
+        "start_pos": 0,
+        "end_pos": 11,
+        "context": "include \"stdgates.inc\";\nbit[5] meas;\nqubit[5] q;\nx q[4];\nry(-1.1071487177940904) q[3];"
+      },
+      "metadata": {
+        "mutation_type": "qubit_declaration",
+        "qubit_name": "q",
+        "size": "5"
+      }
+    }
+  ]
+}

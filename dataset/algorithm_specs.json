@@ -1,0 +1,42 @@
+{
+  "dj": {
+    "name": "Deutsch–Jozsa (Balanced Oracle)",
+    "description": "Create a quantum circuit in OpenQASM 3 that implements the Deutsch–Jozsa algorithm for a known balanced oracle f. Use n qubits in total: one ancilla initialised to |1⟩ and (n−1) data qubits initialised to |0⟩. Apply Hadamard gates to all qubits (putting the ancilla into |−⟩ and data into uniform superposition), then apply the balanced oracle — a unitary that flips the ancilla when f(x)=1 for exactly half of all inputs — then apply Hadamards to the data qubits only and measure them. Any non‑zero (n−1)‑bit result confirms a balanced oracle (all‑zeros would indicate constant). Per‑circuit specs and expected_output provide the concrete oracle instance and empirical output distribution.",
+    "expected_output": {
+      "type": "template",
+      "text": "Measured outcome: {measured_bits}-bit non-all-zero bitstring with probability 1.0 (exact bitstring depends on the oracle)."
+    }
+  },
+  "grover": {
+    "name": "Grover's Algorithm",
+    "description": "Create a quantum circuit in OpenQASM 3 to perform Grover search over N = 2^(n−1) items for a single marked (n−1)‑bit basis state. Use n qubits in total: (n−1) search qubits and one flag qubit initialised to |1⟩. Apply Hadamard gates to the search register to prepare a uniform superposition, then repeat the Grover operator ⌊π/4 × √N⌋ times — each iteration applies an oracle that flips the phase of the marked state, followed by the diffusion (inversion‑about‑the‑mean) operator on the search register — and finally measure all n qubits. The marked state should dominate the measurement; per‑circuit specs and expected_output provide the concrete marked state and empirical output distribution.",
+    "expected_output": {
+      "type": "static",
+      "text": "One bitstring dominates with high probability; outcome is n bits ((n−1) search + 1 flag)."
+    }
+  },
+  "bv": {
+    "name": "Bernstein–Vazirani",
+    "description": "Create a quantum circuit in OpenQASM 3 to recover a hidden (n−1)‑bit string s using one query to an inner‑product oracle f(x) = s·x mod 2. Use n qubits in total: one ancilla initialised to |1⟩ (no Hadamard on the ancilla) and (n−1) data qubits initialised to |0⟩. Apply Hadamard gates to the data qubits only, implement the oracle with CZ gates between each data qubit whose corresponding bit of s is 1 and the ancilla, then apply Hadamards to the data qubits again and measure them; the measured (n−1)‑bit string equals the hidden string s. Per‑circuit specs provide the concrete hidden string s, expected_output, and empirical output distribution.",
+    "expected_output": {
+      "type": "template",
+      "text": "Single bitstring (the hidden string), probability 1.0000. Measured outcome: {measured_bits}-bit string (data qubits only)."
+    }
+  },
+  "ghz": {
+    "name": "GHZ State",
+    "description": "Create a quantum circuit in OpenQASM 3 to prepare an n‑qubit GHZ state (|0…0> + |1…1>)/√2 and measure all qubits in the computational basis. Use n qubits initialised in |0>, apply a Hadamard gate to one root qubit, then a chain of CNOT gates so each subsequent qubit is the target of the previous control to make all qubits perfectly correlated, and finally measure all qubits. Only the all‑zeros and all‑ones outcomes should appear with probability close to 0.5 each; per‑circuit specs and expected_output record the empirical probabilities for these two outcomes.",
+    "expected_output": {
+      "type": "ghz",
+      "probability": 0.5
+    }
+  },
+  "wstate": {
+    "name": "W State",
+    "description": "Create a quantum circuit in OpenQASM 3 to prepare an n‑qubit W state, the equal superposition of all basis states with Hamming weight 1. Start from a single‑excitation basis state (one qubit in |1>, the rest in |0>), apply a sequence of single‑qubit rotations and two‑qubit entangling gates (for example RY and CZ or CNOT) to distribute the single |1> uniformly across all n positions, optionally followed by swaps to reach the desired ordering, and then measure all qubits. Exactly n weight‑1 bitstrings should appear with probability close to 1/n each; per‑circuit specs and expected_output record the empirical probabilities for all weight‑1 outcomes.",
+    "expected_output": {
+      "type": "wstate",
+      "probability_per_outcome": "1/n"
+    }
+  }
+}

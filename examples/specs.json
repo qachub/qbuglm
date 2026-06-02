@@ -1,0 +1,4 @@
+{
+  "bell_state": "# Bell State Circuit\n\n## Description\nThis circuit prepares a 2-qubit Bell state (|00\u27e9 + |11\u27e9) / \u221a2.\nIt should apply a Hadamard gate to qubit 0 to create superposition,\nthen a CNOT gate with qubit 0 as control and qubit 1 as target to\nentangle the two qubits. Both qubits are then measured.\n\n## Expected Outputs\n|00\u27e9: 0.50\n|11\u27e9: 0.50\n",
+  "comprehensive": "# Comprehensive Circuit\n\n## Description\nThis is a 3-qubit circuit that demonstrates several gate types:\n1. A Hadamard gate on qubit 0 to create superposition\n2. A Pauli-X gate on qubit 1 (bit flip)\n3. A CNOT gate with qubit 0 as control and qubit 1 as target\n4. An RX rotation of 0.5 radians on qubit 2\n5. An RY rotation of 1.0 radians on qubit 0\n6. All three qubits are measured\n\n## Expected Outputs\nMulti-gate circuit with rotations — exact distribution depends on\nthe combination of H, X, CNOT, RX(0.5), and RY(1.0) gates.\n"
+}

@@ -1,0 +1,172 @@
+{
+  "original_circuit": "dj_5q",
+  "total_mutants": 8,
+  "strategies_applied": [
+    "gate_duplication",
+    "gate_insert",
+    "gate_removal",
+    "gate_replacement",
+    "measurement_gate_delete",
+    "measurement_gate_insert",
+    "parameter_change",
+    "qubit_index_error",
+    "syntax_regression"
+  ],
+  "timestamp": "2026-03-10T20:50:07.481706",
+  "mutants": [
+    {
+      "id": "overuse_misuse_gate_duplication_0",
+      "filename": "dj_5q_overuse_misuse_gate_duplication_0.qasm",
+      "category": "overuse_misuse",
+      "strategy": "gate_duplication",
+      "description": "Inserted pair of duplicate gates: h q[3] (total: 3 instances)",
+      "location": {
+        "line_number": 20,
+        "original_text": "h q[3];",
+        "start_pos": 0,
+        "end_pos": 7,
+        "context": "h q[1];\nh q[2];\nh q[3];\nOracle q[0], q[1], q[2], q[3], q[4];\nh q[0];"
+      },
+      "metadata": {
+        "original_gate": "h q[3]",
+        "gate_name": "h",
+        "duplication_count": 3
+      }
+    },
+    {
+      "id": "semantic_deviation_gate_insert_0",
+      "filename": "dj_5q_semantic_deviation_gate_insert_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "gate_insert",
+      "description": "Inserted x after h (category: single_qubit)",
+      "location": {
+        "line_number": 23,
+        "original_text": "h q[1];",
+        "start_pos": 0,
+        "end_pos": 7,
+        "context": "Oracle q[0], q[1], q[2], q[3], q[4];\nh q[0];\nh q[1];\nh q[2];\nh q[3];"
+      },
+      "metadata": {
+        "original_gate": "h",
+        "inserted_gate": "x",
+        "gate_category": "single_qubit"
+      }
+    },
+    {
+      "id": "semantic_deviation_gate_removal_0",
+      "filename": "dj_5q_semantic_deviation_gate_removal_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "gate_removal",
+      "description": "Removed gate: cx _gate_q_0, _gate_q_4;",
+      "location": {
+        "line_number": 6,
+        "original_text": "  cx _gate_q_0, _gate_q_4;",
+        "start_pos": 2,
+        "end_pos": 26,
+        "context": "  x _gate_q_0;\n  x _gate_q_1;\n  cx _gate_q_0, _gate_q_4;\n  cx _gate_q_1, _gate_q_4;\n  cx _gate_q_2, _gate_q_4;"
+      },
+      "metadata": {
+        "removed_line": "cx _gate_q_0, _gate_q_4;"
+      }
+    },
+    {
+      "id": "semantic_deviation_gate_replacement_0",
+      "filename": "dj_5q_semantic_deviation_gate_replacement_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "gate_replacement",
+      "description": "Replaced h with z",
+      "location": {
+        "line_number": 23,
+        "original_text": "h q[1];",
+        "start_pos": 0,
+        "end_pos": 7,
+        "context": "Oracle q[0], q[1], q[2], q[3], q[4];\nh q[0];\nh q[1];\nh q[2];\nh q[3];"
+      },
+      "metadata": {
+        "original_gate": "h",
+        "replacement_gate": "z",
+        "gate_category": "single_qubit"
+      }
+    },
+    {
+      "id": "semantic_deviation_measurement_gate_delete_0",
+      "filename": "dj_5q_semantic_deviation_measurement_gate_delete_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "measurement_gate_delete",
+      "description": "Removed measurement: c[1] = measure q[1];",
+      "location": {
+        "line_number": 28,
+        "original_text": "c[1] = measure q[1];",
+        "start_pos": 0,
+        "end_pos": 20,
+        "context": "barrier q[0], q[1], q[2], q[3], q[4];\nc[0] = measure q[0];\nc[1] = measure q[1];\nc[2] = measure q[2];\nc[3] = measure q[3];"
+      },
+      "metadata": {
+        "removed_line": "c[1] = measure q[1];"
+      }
+    },
+    {
+      "id": "semantic_deviation_measurement_gate_insert_0",
+      "filename": "dj_5q_semantic_deviation_measurement_gate_insert_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "measurement_gate_insert",
+      "description": "Inserted measurement 'c[0] = measure q[0];' after line 22",
+      "location": {
+        "line_number": 22,
+        "original_text": "h q[0];",
+        "start_pos": 0,
+        "end_pos": 7,
+        "context": "h q[3];\nOracle q[0], q[1], q[2], q[3], q[4];\nh q[0];\nh q[1];\nh q[2];"
+      },
+      "metadata": {
+        "inserted_measurement": "c[0] = measure q[0];",
+        "insertion_after_line": 22
+      }
+    },
+    {
+      "id": "structural_error_qubit_index_error_0",
+      "filename": "dj_5q_structural_error_qubit_index_error_0.qasm",
+      "category": "structural_error",
+      "strategy": "qubit_index_error",
+      "description": "Changed cx _gate_q_1, _gate_q_4 to cx _gate_q_1, _gate_q_1",
+      "location": {
+        "line_number": 7,
+        "original_text": "  cx _gate_q_1, _gate_q_4;",
+        "start_pos": 2,
+        "end_pos": 26,
+        "context": "  x _gate_q_1;\n  cx _gate_q_0, _gate_q_4;\n  cx _gate_q_1, _gate_q_4;\n  cx _gate_q_2, _gate_q_4;\n  cx _gate_q_3, _gate_q_4;"
+      },
+      "metadata": {
+        "original_gate": "cx _gate_q_1, _gate_q_4;",
+        "gate_type": "cx",
+        "original_operands": [
+          "_gate_q_1",
+          "_gate_q_4"
+        ],
+        "mutated_operands": [
+          "_gate_q_1",
+          "_gate_q_1"
+        ]
+      }
+    },
+    {
+      "id": "deprecated_gates_syntax_regression_0",
+      "filename": "dj_5q_deprecated_gates_syntax_regression_0.qasm",
+      "category": "deprecated_gates",
+      "strategy": "syntax_regression",
+      "description": "Replaced QASM 3 bit declaration with QASM 2 creg syntax",
+      "location": {
+        "line_number": 13,
+        "original_text": "bit[4] c;",
+        "start_pos": 0,
+        "end_pos": 9,
+        "context": "  x _gate_q_1;\n}\nbit[4] c;\nqubit[5] q;\nx q[4];"
+      },
+      "metadata": {
+        "mutation_type": "bit_declaration",
+        "bit_name": "c",
+        "size": "4"
+      }
+    }
+  ]
+}

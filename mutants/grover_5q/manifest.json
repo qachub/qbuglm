@@ -1,0 +1,191 @@
+{
+  "original_circuit": "grover_5q",
+  "total_mutants": 9,
+  "strategies_applied": [
+    "gate_duplication",
+    "gate_insert",
+    "gate_removal",
+    "gate_replacement",
+    "measurement_gate_delete",
+    "measurement_gate_insert",
+    "parameter_change",
+    "qubit_index_error",
+    "syntax_regression"
+  ],
+  "timestamp": "2026-03-10T20:51:30.684667",
+  "mutants": [
+    {
+      "id": "overuse_misuse_gate_duplication_0",
+      "filename": "grover_5q_overuse_misuse_gate_duplication_0.qasm",
+      "category": "overuse_misuse",
+      "strategy": "gate_duplication",
+      "description": "Inserted pair of duplicate gates: cx _gate_q_2, _gate_q_3 (total: 3 instances)",
+      "location": {
+        "line_number": 131,
+        "original_text": "  cx _gate_q_2, _gate_q_3;",
+        "start_pos": 2,
+        "end_pos": 26,
+        "context": "  p(-pi/8) _gate_q_2;\n  cx _gate_q_0, _gate_q_2;\n  cx _gate_q_2, _gate_q_3;\n  p(-pi/8) _gate_q_3;\n  cx _gate_q_1, _gate_q_3;"
+      },
+      "metadata": {
+        "original_gate": "cx _gate_q_2, _gate_q_3",
+        "gate_name": "cx",
+        "duplication_count": 3
+      }
+    },
+    {
+      "id": "semantic_deviation_gate_insert_0",
+      "filename": "grover_5q_semantic_deviation_gate_insert_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "gate_insert",
+      "description": "Inserted sdg after tdg (category: single_qubit)",
+      "location": {
+        "line_number": 81,
+        "original_text": "  tdg _gate_q_1;",
+        "start_pos": 2,
+        "end_pos": 16,
+        "context": "  cx _gate_q_0, _gate_q_1;\n  t _gate_q_0;\n  tdg _gate_q_1;\n  cx _gate_q_0, _gate_q_1;\n  rz(-pi/8) _gate_q_3;"
+      },
+      "metadata": {
+        "original_gate": "tdg",
+        "inserted_gate": "sdg",
+        "gate_category": "single_qubit"
+      }
+    },
+    {
+      "id": "semantic_deviation_gate_removal_0",
+      "filename": "grover_5q_semantic_deviation_gate_removal_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "gate_removal",
+      "description": "Removed gate: cx _gate_q_1, _gate_q_2;",
+      "location": {
+        "line_number": 124,
+        "original_text": "  cx _gate_q_1, _gate_q_2;",
+        "start_pos": 2,
+        "end_pos": 26,
+        "context": "  p(-pi/8) _gate_q_1;\n  cx _gate_q_0, _gate_q_1;\n  cx _gate_q_1, _gate_q_2;\n  p(-pi/8) _gate_q_2;\n  cx _gate_q_0, _gate_q_2;"
+      },
+      "metadata": {
+        "removed_line": "cx _gate_q_1, _gate_q_2;"
+      }
+    },
+    {
+      "id": "semantic_deviation_gate_replacement_0",
+      "filename": "grover_5q_semantic_deviation_gate_replacement_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "gate_replacement",
+      "description": "Replaced tdg with s",
+      "location": {
+        "line_number": 6,
+        "original_text": "  tdg _gate_q_4;",
+        "start_pos": 2,
+        "end_pos": 16,
+        "context": "  h _gate_q_4;\n  cx _gate_q_1, _gate_q_4;\n  tdg _gate_q_4;\n  cx _gate_q_0, _gate_q_4;\n  t _gate_q_4;"
+      },
+      "metadata": {
+        "original_gate": "tdg",
+        "replacement_gate": "s",
+        "gate_category": "single_qubit"
+      }
+    },
+    {
+      "id": "semantic_deviation_measurement_gate_delete_0",
+      "filename": "grover_5q_semantic_deviation_measurement_gate_delete_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "measurement_gate_delete",
+      "description": "Removed measurement: meas[3] = measure q[3];",
+      "location": {
+        "line_number": 185,
+        "original_text": "meas[3] = measure q[3];",
+        "start_pos": 0,
+        "end_pos": 23,
+        "context": "meas[1] = measure q[1];\nmeas[2] = measure q[2];\nmeas[3] = measure q[3];\nmeas[4] = measure flag[0];\n"
+      },
+      "metadata": {
+        "removed_line": "meas[3] = measure q[3];"
+      }
+    },
+    {
+      "id": "semantic_deviation_measurement_gate_insert_0",
+      "filename": "grover_5q_semantic_deviation_measurement_gate_insert_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "measurement_gate_insert",
+      "description": "Inserted measurement 'meas[0] = measure q[0];' after line 175",
+      "location": {
+        "line_number": 175,
+        "original_text": "h q[2];",
+        "start_pos": 0,
+        "end_pos": 7,
+        "context": "h q[0];\nh q[1];\nh q[2];\nh q[3];\nx flag[0];"
+      },
+      "metadata": {
+        "inserted_measurement": "meas[0] = measure q[0];",
+        "insertion_after_line": 175
+      }
+    },
+    {
+      "id": "semantic_deviation_parameter_change_0",
+      "filename": "grover_5q_semantic_deviation_parameter_change_0.qasm",
+      "category": "semantic_deviation",
+      "strategy": "parameter_change",
+      "description": "Changed rz(-pi/16) to rz(pi/16)",
+      "location": {
+        "line_number": 105,
+        "original_text": "  rz(-pi/16) _gate_q_2;",
+        "start_pos": 2,
+        "end_pos": 23,
+        "context": "  rz(pi/8) _gate_q_3;\n  cx _gate_q_0, _gate_q_2;\n  rz(-pi/16) _gate_q_2;\n  cx _gate_q_1, _gate_q_2;\n  rz(pi/16) _gate_q_2;"
+      },
+      "metadata": {
+        "gate": "rz",
+        "original_parameter": "-pi/16",
+        "mutated_parameter": "pi/16"
+      }
+    },
+    {
+      "id": "structural_error_qubit_index_error_0",
+      "filename": "grover_5q_structural_error_qubit_index_error_0.qasm",
+      "category": "structural_error",
+      "strategy": "qubit_index_error",
+      "description": "Changed cx _gate_q_2, _gate_q_3 to cx _gate_q_2, _gate_q_2",
+      "location": {
+        "line_number": 66,
+        "original_text": "  cx _gate_q_2, _gate_q_3;",
+        "start_pos": 2,
+        "end_pos": 26,
+        "context": "  t _gate_q_2;\n  tdg _gate_q_3;\n  cx _gate_q_2, _gate_q_3;\n  rz(pi/4) _gate_q_4;\n  h _gate_q_3;"
+      },
+      "metadata": {
+        "original_gate": "cx _gate_q_2, _gate_q_3;",
+        "gate_type": "cx",
+        "original_operands": [
+          "_gate_q_2",
+          "_gate_q_3"
+        ],
+        "mutated_operands": [
+          "_gate_q_2",
+          "_gate_q_2"
+        ]
+      }
+    },
+    {
+      "id": "deprecated_gates_syntax_regression_0",
+      "filename": "grover_5q_deprecated_gates_syntax_regression_0.qasm",
+      "category": "deprecated_gates",
+      "strategy": "syntax_regression",
+      "description": "Replaced p with deprecated u1",
+      "location": {
+        "line_number": 120,
+        "original_text": "  p(pi/8) _gate_q_3;",
+        "start_pos": 2,
+        "end_pos": 20,
+        "context": "  p(pi/8) _gate_q_1;\n  p(pi/8) _gate_q_2;\n  p(pi/8) _gate_q_3;\n  cx _gate_q_0, _gate_q_1;\n  p(-pi/8) _gate_q_1;"
+      },
+      "metadata": {
+        "mutation_type": "gate_replacement",
+        "original_gate": "p",
+        "deprecated_gate": "u1"
+      }
+    }
+  ]
+}
