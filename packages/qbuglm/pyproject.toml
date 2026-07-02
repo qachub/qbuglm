@@ -5,12 +5,14 @@ build-backend = "hatchling.build"
 [project]
 name = "qbuglm"
 version = "0.1.0"
-description = "Quantum circuit mutation testing tool for OpenQASM 3.0"
+description = "An Agentic Benchmarking Framework for LLM-based Quantum Software Debugging"
 readme = "../../README.md"
 requires-python = ">=3.14"
 authors = [
     { name = "QBugLM Contributors" }
 ]
+license = "Apache-2.0"
+license-files = ["../../LICENSE"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",

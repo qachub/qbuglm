@@ -4,7 +4,7 @@
 
 Quantum software bugs often produce silent, incorrect outputs rather than explicit errors, making them difficult to detect and repair with conventional techniques. Although large language models (LLMs) have shown strong performance on classical software engineering tasks, their ability to debug quantum code, especially in a quantum SDK-agnostic setting, remains largely unexplored. QBugLM addresses this gap with a multi-agent framework that automates the end-to-end quantum software debugging pipeline for framework-agnostic [OpenQASM 3.0](https://openqasm.com/) programs: taxonomy-driven bug injection, LLM-based detection and repair, and simulation-based validation with ground-truth comparison.
 
-![Overview of the QBugLM Framework](examples/qbuglm-diagram.png "Overview of the QBugLM Framework")
+Overview of the QBugLM Framework
 
 ## Features of QBugLM
 
@@ -15,7 +15,6 @@ Quantum software bugs often produce silent, incorrect outputs rather than explic
 - **Configurable Benchmarking:** Supports multiple LLM providers and models, three prompting strategies (`structured`, `cot`, `react`), and parallel execution for reproducible benchmarking studies.
 
 For technical documentation and more details, please see our paper available on [arXiv](https://arxiv.org/abs/2606.07314).
-
 
 ## Getting Started
 
