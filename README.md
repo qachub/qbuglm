@@ -1,8 +1,21 @@
 # QBugLM
 
-Quantum circuit mutation testing and LLM-powered bug fixing for OpenQASM 3.0.
+### An Agentic Benchmarking Framework for LLM-based Quantum Software Debugging
 
-QBugLM generates buggy variants of quantum programs, then uses multi-agent LLM pipelines to automatically find and fix the bugs - evaluating how effective AI agents are at quantum program debugging.
+Quantum software bugs often produce silent, incorrect outputs rather than explicit errors, making them difficult to detect and repair with conventional techniques. Although large language models (LLMs) have shown strong performance on classical software engineering tasks, their ability to debug quantum code, especially in a quantum SDK-agnostic setting, remains largely unexplored. QBugLM addresses this gap with a multi-agent framework that automates the end-to-end quantum software debugging pipeline for framework-agnostic [OpenQASM 3.0](https://openqasm.com/) programs: taxonomy-driven bug injection, LLM-based detection and repair, and simulation-based validation with ground-truth comparison.
+
+![Overview of the QBugLM Framework](examples/qbuglm-diagram.png "Overview of the QBugLM Framework")
+
+## Features of QBugLM
+
+- **Taxonomy-Driven Bug Injection (QBugGen):** Systematically injects single, well-defined bugs drawn from a four-category quantum bug taxonomy: deprecated syntax errors, structural circuit errors, gate overuse/redundancy, and semantic deviation, into valid OpenQASM 3.0 programs, producing a controlled evaluation dataset with ground-truth annotations.
+- **Multi-Agent Detection and Repair (QBugFind & QBugFix):** Uses separate LLM agents for bug finding and repair. QBugFind produces a structured bug report from the buggy program and its specification; QBugFix applies corrective edits while preserving intended algorithmic semantics, enabling independent evaluation of each capability.
+- **Simulation-Based Validation (QBugCheck):** Validates repaired programs on a noiseless simulator by comparing measurement distributions and transpiled gate counts against the original ground-truth circuit, with configurable tolerance thresholds.
+- **Iterative Feedback Loop:** When validation fails, QBugCheck feeds diagnostic context back into QBugFind and QBugFix for retry attempts—iterative feedback.
+- **Configurable Benchmarking:** Supports multiple LLM providers and models, three prompting strategies (`structured`, `cot`, `react`), and parallel execution for reproducible benchmarking studies.
+
+For technical documentation and more details, please see our paper available on [arXiv](https://arxiv.org/abs/2606.07314).
+
 
 ## Getting Started
 
@@ -22,11 +35,14 @@ cp .env.example .env
 ```
 
 Model ID resolution (highest priority first):
+
 1. `--model` / `--finder-model` / `--fixer-model` CLI flags
 2. Agent-specific env vars: `QBUGLM_FINDER_MODEL_ID`, `QBUGLM_FIXER_MODEL_ID`
 3. Shared env var: `QBUGLM_MODEL_ID`
 
-### 3-Step Pipeline
+
+
+### Pipeline
 
 ```bash
 # 1. Generate mutants
@@ -40,7 +56,10 @@ uv run --package qbuglm-agent qbuglm-agent prepare ./mutants \
 uv run --package qbuglm-agent qbuglm-agent run ./inputs -o ./results -v
 uv run --package qbuglm-agent qbuglm-agent report ./results/report.json
 ```
+
 ---
+
+
 
 ## Packages
 
@@ -52,17 +71,19 @@ Generates mutated variants of quantum circuits using regex-based transformations
 
 **Nine mutation strategies across four categories:**
 
-| Category | Strategy | What it does | Example |
-|----------|----------|-------------|---------|
-| Semantic Deviation | `gate_replacement` | Replace a gate with a different same-arity gate | `rx(0.5) q[0]` → `ry(0.5) q[0]` |
-| Semantic Deviation | `gate_removal` | Remove a gate from the circuit | `h q[0];` → *(deleted)* |
-| Semantic Deviation | `gate_insert` | Insert a random same-arity gate after an existing gate | `h q[0];` → `h q[0]; x q[0];` |
-| Semantic Deviation | `parameter_change` | Toggle the sign of rotation gate parameters | `rx(0.5) q[0]` → `rx(-0.5) q[0]` |
-| Semantic Deviation | `measurement_gate_delete` | Remove a measurement statement | `meas[0] = measure q[0];` → *(deleted)* |
-| Semantic Deviation | `measurement_gate_insert` | Insert a copy of an existing measurement after a gate | `h q[0];` → `h q[0]; meas[0] = measure q[0];` |
-| Overuse/Misuse | `gate_duplication` | Duplicate involutory gate (tests error accumulation) | `h q[0]` → `h q[0]; h q[0]; h q[0]` |
-| Structural Error | `qubit_index_error` | Identical qubit indices on control gates | `cx q[0], q[1]` → `cx q[0], q[0]` |
-| Deprecated Gates | `syntax_regression` | OpenQASM 3.0 → 2.0 syntax | `qubit[4] q` → `qreg q[4]` |
+
+| Category           | Strategy                  | What it does                                           | Example                                       |
+| ------------------ | ------------------------- | ------------------------------------------------------ | --------------------------------------------- |
+| Semantic Deviation | `gate_replacement`        | Replace a gate with a different same-arity gate        | `rx(0.5) q[0]` → `ry(0.5) q[0]`               |
+| Semantic Deviation | `gate_removal`            | Remove a gate from the circuit                         | `h q[0];` → *(deleted)*                       |
+| Semantic Deviation | `gate_insert`             | Insert a random same-arity gate after an existing gate | `h q[0];` → `h q[0]; x q[0];`                 |
+| Semantic Deviation | `parameter_change`        | Toggle the sign of rotation gate parameters            | `rx(0.5) q[0]` → `rx(-0.5) q[0]`              |
+| Semantic Deviation | `measurement_gate_delete` | Remove a measurement statement                         | `meas[0] = measure q[0];` → *(deleted)*       |
+| Semantic Deviation | `measurement_gate_insert` | Insert a copy of an existing measurement after a gate  | `h q[0];` → `h q[0]; meas[0] = measure q[0];` |
+| Overuse/Misuse     | `gate_duplication`        | Duplicate involutory gate (tests error accumulation)   | `h q[0]` → `h q[0]; h q[0]; h q[0]`           |
+| Structural Error   | `qubit_index_error`       | Identical qubit indices on control gates               | `cx q[0], q[1]` → `cx q[0], q[0]`             |
+| Deprecated Gates   | `syntax_regression`       | OpenQASM 3.0 → 2.0 syntax                              | `qubit[4] q` → `qreg q[4]`                    |
+
 
 ```bash
 # All strategies
@@ -83,6 +104,7 @@ uv run --package qbuglm qbuglm mutate circuit.qasm --list-strategies
 ```
 
 Output:
+
 ```
 mutants/
 ├── manifest.json
@@ -92,17 +114,21 @@ mutants/
 └── ...
 ```
 
+
+
 ### `qbuglm-agent` - Multi-Agent Bug Fixing
 
 Built with [Strands SDK](https://github.com/strands-agents/sdk-python). Uses a blind bug-finding approach where the finder agent reasons from a program specification only - it never sees the original circuit.
 
 **Three prompting strategies** control how the agents reason and format output:
 
-| Strategy | Finder behavior | Fixer behavior |
-|----------|----------------|----------------|
-| `structured` (default) | Minimal instructions with role and task | Minimal instructions with role and task |
-| `cot` | Explicit reasoning steps before structured output | Step-by-step analysis before fix |
-| `react` | Iterative tool-use investigation loop | Iterative investigation with tools |
+
+| Strategy               | Finder behavior                                   | Fixer behavior                          |
+| ---------------------- | ------------------------------------------------- | --------------------------------------- |
+| `structured` (default) | Minimal instructions with role and task           | Minimal instructions with role and task |
+| `cot`                  | Explicit reasoning steps before structured output | Step-by-step analysis before fix        |
+| `react`                | Iterative tool-use investigation loop             | Iterative investigation with tools      |
+
 
 All strategies enforce a strict output format to keep retry context compact.
 
@@ -114,6 +140,7 @@ uv run --package qbuglm-agent qbuglm-agent prepare ./mutants \
 ```
 
 Creates this structure:
+
 ```
 inputs/
 ├── manifest.json
@@ -130,7 +157,8 @@ inputs/
         └── ...
 ```
 
-**`spec.md` format:**
+`spec.md` **format:**
+
 ```markdown
 # Bell State Circuit
 
@@ -188,27 +216,31 @@ uv run --package qbuglm-agent qbuglm-agent report ./results/report.json
 
 **Options:**
 
-| Flag | Default | Description |
-|------|---------|-------------|
-| `-o / --output` | `./agent_output` | Output directory |
-| `-p / --provider` | `bedrock` | `anthropic`, `openai`, or `bedrock` |
-| `--model` | Provider default | Model ID for both agents |
-| `--finder-model` | `--model` | Override for Bug Finder |
-| `--fixer-model` | `--model` | Override for Bug Fixer |
-| `-s / --strategy` | `structured` | Prompting strategy: `structured`, `cot`, `react` |
-| `--margin-of-error` | `0.05` | Distribution comparison tolerance |
-| `--fidelity-threshold` | `0.99` | Statevector fidelity threshold |
-| `--shots` | `1024` | Simulator shots |
-| `--max-retries` | `2` | Retry limit per mutant |
-| `-k / --limit` | None | Process only first k mutants (smoke test) |
-| `-j / --max-workers` | `1` | Parallel workers (threads) |
-| `--max-agent-turns` | `15` | Max tool-calling turns per agent call (`None`=unlimited) |
-| `--agent-timeout` | `120` | Wall-clock timeout per agent call in seconds |
-| `--max-mutant-tokens` | Unlimited | Total token budget per mutant |
-| `--no-stream` | Off | Disable streaming (for models that don't support streaming with tool use) |
-| `-v / --verbose` | Off | Show detailed agent I/O |
+
+| Flag                   | Default          | Description                                                               |
+| ---------------------- | ---------------- | ------------------------------------------------------------------------- |
+| `-o / --output`        | `./agent_output` | Output directory                                                          |
+| `-p / --provider`      | `bedrock`        | `anthropic`, `openai`, or `bedrock`                                       |
+| `--model`              | Provider default | Model ID for both agents                                                  |
+| `--finder-model`       | `--model`        | Override for Bug Finder                                                   |
+| `--fixer-model`        | `--model`        | Override for Bug Fixer                                                    |
+| `-s / --strategy`      | `structured`     | Prompting strategy: `structured`, `cot`, `react`                          |
+| `--margin-of-error`    | `0.05`           | Distribution comparison tolerance                                         |
+| `--fidelity-threshold` | `0.99`           | Statevector fidelity threshold                                            |
+| `--shots`              | `1024`           | Simulator shots                                                           |
+| `--max-retries`        | `2`              | Retry limit per mutant                                                    |
+| `-k / --limit`         | None             | Process only first k mutants (smoke test)                                 |
+| `-j / --max-workers`   | `1`              | Parallel workers (threads)                                                |
+| `--max-agent-turns`    | `15`             | Max tool-calling turns per agent call (`None`=unlimited)                  |
+| `--agent-timeout`      | `120`            | Wall-clock timeout per agent call in seconds                              |
+| `--max-mutant-tokens`  | Unlimited        | Total token budget per mutant                                             |
+| `--no-stream`          | Off              | Disable streaming (for models that don't support streaming with tool use) |
+| `-v / --verbose`       | Off              | Show detailed agent I/O                                                   |
+
 
 ---
+
+
 
 ## Development
 
@@ -218,6 +250,8 @@ uv run pytest        # run tests
 uv run ruff check    # lint
 uv run ruff format   # format
 ```
+
+
 
 ## Repository Structure
 
@@ -268,6 +302,8 @@ packages/
             └── results.py              # LLMCallRecord, Attempt, MutantResult
 ```
 
+
+
 ## Adding Custom Mutation Strategies
 
 Create a new file in `packages/qbuglm/src/qbuglm/mutations/`, subclass `MutationStrategy`, and decorate with `@MutationRegistry.register`:
@@ -293,6 +329,20 @@ class MyCustomMutation(MutationStrategy):
 
 Then import it in `packages/qbuglm/src/qbuglm/mutations/__init__.py`.
 
-## Acknowledgments
+> The mutation strategy design in `qbuglm` is inspired by [MutPy](https://github.com/mutpy/mutpy), a mutation testing tool for Python source code.
 
-Inspired by [QMutPy](https://github.com/danielfobooss/mutpy) for Python quantum programs.
+## Reference
+
+If you used this framework for your research, please kindly cite the following reference:
+
+```
+@inproceedings{qbuglm,
+  title        = {{QBugLM}: An Agentic Benchmarking Framework for LLM-based Quantum Software Debugging},
+  author       = {Pham, An B. B. and Nguyen, Hoa T. and Usman, Muhammad},
+  year         = 2026,
+  booktitle    = {IEEE International Conference on Quantum Software (QSW)},
+  eprint       = {2606.07314},
+  eprinttype   = {arxiv},
+}
+```
+
